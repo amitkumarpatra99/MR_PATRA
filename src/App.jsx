@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import Lenis from "lenis";
@@ -19,13 +19,12 @@ import Testimonials from "./components/Testimonials/Testimonials";
 import Pricing from "./components/Pricing/Pricing";
 import VisitingBanner from "./components/VisitingBanner/VisitingBanner";
 
-// Pages
-import ExperiencePage from "./pages/ExperiencePage";
-import EducationPage from "./pages/EducationPage";
-import ContactPage from "./pages/ContactPage";
-import NavigationPage from "./pages/NavigationPage";
-import ProfilesPage from "./pages/ProfilesPage";
-import CheckoutPage from "./pages/CheckoutPage";
+const ExperiencePage = lazy(() => import("./pages/ExperiencePage"));
+const EducationPage = lazy(() => import("./pages/EducationPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+const NavigationPage = lazy(() => import("./pages/NavigationPage"));
+const ProfilesPage = lazy(() => import("./pages/ProfilesPage"));
+const CheckoutPage = lazy(() => import("./pages/CheckoutPage"));
 
 const pageMotion = {
   initial: { opacity: 0, y: 16 },
@@ -62,94 +61,100 @@ const ScrollToTop = () => {
 
 const AnimatedRoutes = () => {
   return (
-    <Routes>
-      <Route
-        path="/"
-        element={
-          <PageContainer>
-            <Navbar />
-            <Home />
-            <About />
-            <SectionDivider />
-            <Skills />
-            <SectionDivider />
-            <Projects />
-            <SectionDivider />
-            <Pricing />
-            <SectionDivider />
-            <Testimonials />
-            <SectionDivider />
-            <VisitingBanner />
-            <Footer />
-          </PageContainer>
-        }
-      />
+    <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <PageContainer>
+              <Navbar />
+              <Home />
+              <About />
+              <SectionDivider />
+              <Skills />
+              <SectionDivider />
+              <Projects />
+              <SectionDivider />
+              <Pricing />
+              <SectionDivider />
+              <Testimonials />
+              <SectionDivider />
+              <VisitingBanner />
+              <Footer />
+            </PageContainer>
+          }
+        />
 
-      <Route
-        path="/experience"
-        element={
-          <PageContainer>
-            <ExperiencePage />
-            <Footer />
-          </PageContainer>
-        }
-      />
+        <Route
+          path="/experience"
+          element={
+            <PageContainer>
+              <ExperiencePage />
+              <Footer />
+            </PageContainer>
+          }
+        />
 
-      <Route
-        path="/education"
-        element={
-          <PageContainer>
-            <EducationPage />
-            <Footer />
-          </PageContainer>
-        }
-      />
+        <Route
+          path="/education"
+          element={
+            <PageContainer>
+              <EducationPage />
+              <Footer />
+            </PageContainer>
+          }
+        />
 
-      <Route
-        path="/contact"
-        element={
-          <PageContainer>
-            <ContactPage />
-            <Footer />
-          </PageContainer>
-        }
-      />
+        <Route
+          path="/contact"
+          element={
+            <PageContainer>
+              <ContactPage />
+              <Footer />
+            </PageContainer>
+          }
+        />
 
-      <Route
-        path="/navigation"
-        element={
-          <PageContainer>
-            <NavigationPage />
-            <Footer />
-          </PageContainer>
-        }
-      />
+        <Route
+          path="/navigation"
+          element={
+            <PageContainer>
+              <NavigationPage />
+              <Footer />
+            </PageContainer>
+          }
+        />
 
-      <Route
-        path="/profiles"
-        element={
-          <PageContainer>
-            <ProfilesPage />
-            <Footer />
-          </PageContainer>
-        }
-      />
+        <Route
+          path="/profiles"
+          element={
+            <PageContainer>
+              <ProfilesPage />
+              <Footer />
+            </PageContainer>
+          }
+        />
 
-      <Route
-        path="/checkout"
-        element={
-          <PageContainer>
-            <CheckoutPage />
-            <Footer />
-          </PageContainer>
-        }
-      />
-    </Routes>
+        <Route
+          path="/checkout"
+          element={
+            <PageContainer>
+              <CheckoutPage />
+              <Footer />
+            </PageContainer>
+          }
+        />
+      </Routes>
+    </Suspense>
   );
 };
 
 const App = () => {
   useEffect(() => {
+    if (window.matchMedia("(max-width: 768px), (pointer: coarse), (prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
