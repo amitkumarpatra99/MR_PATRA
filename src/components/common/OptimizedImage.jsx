@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const OptimizedImage = ({
@@ -12,12 +12,11 @@ const OptimizedImage = ({
   ...props
 }) => {
   const [isLoaded, setIsLoaded] = useState(false);
+  const imageRef = useRef(null);
 
   useEffect(() => {
-    // Check if the image is already cached
-    const img = new Image();
-    img.src = src;
-    if (img.complete) {
+    setIsLoaded(false);
+    if (imageRef.current?.complete) {
       setIsLoaded(true);
     }
   }, [src]);
@@ -40,11 +39,13 @@ const OptimizedImage = ({
       </AnimatePresence>
 
       <img
+        ref={imageRef}
         src={src}
         alt={alt}
         loading={loading}
         decoding={decoding}
         onLoad={() => setIsLoaded(true)}
+        onError={() => setIsLoaded(true)}
         className={`w-full h-full transition-opacity duration-700 ease-out ${
           isLoaded ? "opacity-100" : "opacity-0"
         } ${className}`}
