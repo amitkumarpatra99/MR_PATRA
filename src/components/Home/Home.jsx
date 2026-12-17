@@ -14,21 +14,21 @@ const Home = () => {
 
         <div className="absolute inset-0 overflow-hidden opacity-80 pointer-events-none z-0">
           <div 
-            className="absolute top-[-10%] left-[-10%] w-[60vw] h-[60vw] max-w-[600px] max-h-[600px] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.15)_0%,transparent_70%)] blur-[80px]"
+            className="home-ambient-blob absolute top-[-10%] left-[-10%] w-[60vw] h-[60vw] max-w-[600px] max-h-[600px] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.15)_0%,transparent_70%)] blur-[80px]"
             style={{
               animation: "float-blob-1 25s infinite alternate ease-in-out",
               willChange: "transform"
             }}
           />
           <div 
-            className="absolute bottom-[-10%] right-[-10%] w-[70vw] h-[70vw] max-w-[700px] max-h-[700px] rounded-full bg-[radial-gradient(circle,rgba(79,70,229,0.15)_0%,transparent_70%)] blur-[80px]"
+            className="home-ambient-blob absolute bottom-[-10%] right-[-10%] w-[70vw] h-[70vw] max-w-[700px] max-h-[700px] rounded-full bg-[radial-gradient(circle,rgba(79,70,229,0.15)_0%,transparent_70%)] blur-[80px]"
             style={{
               animation: "float-blob-2 20s infinite alternate ease-in-out",
               willChange: "transform"
             }}
           />
           <div 
-            className="absolute top-[40%] left-[30%] w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.08)_0%,transparent_70%)] blur-[90px]"
+            className="home-ambient-blob absolute top-[40%] left-[30%] w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.08)_0%,transparent_70%)] blur-[90px]"
             style={{
               animation: "float-blob-3 22s infinite alternate ease-in-out",
               willChange: "transform"
@@ -36,7 +36,7 @@ const Home = () => {
           />
         </div>
 
-        <div className="absolute top-1/4 left-1/4 w-[300px] h-[300px] bg-blue-500/10 rounded-full blur-[100px] animate-pulse-slow" />
+        <div className="home-ambient-glow absolute top-1/4 left-1/4 w-[300px] h-[300px] bg-blue-500/10 rounded-full blur-[100px] animate-pulse-slow" />
       </div>
 
       <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 md:px-12 flex flex-col lg:flex-row items-center justify-between h-full pt-28 pb-16 lg:pt-16 lg:pb-16">
@@ -257,12 +257,6 @@ const Home = () => {
             100% { transform: translate3d(-30px, 30px, 0) scale(0.95); }
           }
           
-          /* Performance adjustment for mobile/low-end devices */
-          @media (max-width: 768px) {
-            .float-blob-1, .float-blob-2, .float-blob-3 {
-              animation-duration: 40s !important;
-            }
-          }
         `
       }} />
     </section>
