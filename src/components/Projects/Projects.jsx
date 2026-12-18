@@ -138,6 +138,8 @@ const Projects = () => {
                   <img
                     src={project.image}
                     alt={project.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-[90%] object-cover object-top rounded-t-xl shadow-[0_-10px_30px_rgba(0,0,0,0.5)] border-t border-l border-r border-white/10"
                   />
                   {/* Bottom fade out to blend with card */}
