@@ -18,7 +18,6 @@ const EducationPage = () => {
   return (
     <div className="relative min-h-screen bg-transparent text-white overflow-x-hidden font-sans">
 
-      {/* --- AMBIENT BACKGROUND ORBS --- */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-blue-600/[0.06] rounded-full blur-[120px]" />
         <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-indigo-600/[0.04] rounded-full blur-[120px]" />
