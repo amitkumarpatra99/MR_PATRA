@@ -24,7 +24,6 @@ const EducationPage = () => {
         <div className="absolute top-[40%] left-[50%] transform -translate-x-1/2 w-[600px] h-[600px] bg-blue-900/[0.03] rounded-full blur-[120px]" />
       </div>
 
-      {/* --- CLOSE BUTTON --- */}
       <motion.button
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
