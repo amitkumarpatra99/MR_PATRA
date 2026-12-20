@@ -161,7 +161,6 @@ select {
   }
 }
 
-/* fade-in hero */
 @keyframes fadeInUp {
   from {
     opacity: 0;
