@@ -35,14 +35,12 @@ const EducationPage = () => {
         <FaTimes size={20} />
       </motion.button>
 
-      {/* --- CONTENT CONTAINER --- */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         className="relative z-10 max-w-7xl mx-auto pt-28 pb-20 px-4 sm:px-6 lg:px-8"
       >
 
-        {/* HEADER */}
         <div className="mb-12 relative">
           <motion.div
             initial={{ y: -20, opacity: 0 }}
